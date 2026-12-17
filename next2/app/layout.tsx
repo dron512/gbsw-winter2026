@@ -26,7 +26,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     >
       <body className="min-h-full flex flex-col">
         <Link href={"/"}>홈</Link>
-        <Link href={"/book"}>북</Link>
+        <Link href={"/book"}>책 조회or책 등록</Link>
+        <Link href={"/book/update"}>책 수정</Link>
+        <Link href={"/book/delete"}>책 삭제</Link>
         <Link href={"/tour"}>여행</Link>
       {children}
       </body>
