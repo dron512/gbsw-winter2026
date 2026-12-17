@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>기본 데이터 조회</title>
+</head>
+<body>
+  <h1>기본 데이터</h1>
+  <button id="reload" type="button">데이터 불러오기</button>
+  <pre id="result" aria-live="polite">불러오는 중...</pre>
+
+  <script>
+    const result = document.getElementById("result");
+
+    async function fetchDefaultMap() {
+      result.textContent = "불러오는 중...";
+
+      try {
+        const response = await fetch("/defaultmap");
+        if (!response.ok) {
+          throw new Error(`HTTP ${response.status}`);
+        }
+
+        const data = await response.json();
+        result.textContent = JSON.stringify(data, null, 2);
+      } catch (error) {
+        result.textContent = `데이터를 불러오지 못했습니다: ${error.message}`;
+      }
+    }
+
+    document.getElementById("reload").addEventListener("click", fetchDefaultMap);
+    fetchDefaultMap();
+  </script>
+</body>
+</html>
